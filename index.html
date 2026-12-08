@@ -1334,8 +1334,26 @@ a, a *, button, button *, label, label *, [role="button"],
       </div>
       
       <div class="hero-text">
+      <div class="title-with-donate">
         <h1 class="title">OpticEarth</h1>
         <div class="subtitle">Photographer • Robotics Engineer</div>
+<div id="donate-button-container">
+      <div id="donate-button"></div>
+      <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js"
+              charset="UTF-8"></script>
+      <script>
+        PayPal.Donation.Button({
+          env:'production',
+          hosted_button_id:'4LTL2XPWGDHZ2',
+          image: {
+            src:'https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif',
+            alt:'Donate with PayPal button',
+            title:'PayPal - The safer, easier way to pay online!'
+          }
+        }).render('#donate-button');
+      </script>
+    </div>
+  </div>
 
         <div class="switch-wrapper">
           <label class="switch-3d-cyan">
