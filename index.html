@@ -25,7 +25,7 @@
       --panel: #141414;
       --text: #f0fff0;
       --text-muted: #a0a0a0;
-      /* Made by OpticEarth ofc <3 (Yes I used some ai on this, IM LAZY IM SORRY) */
+      /* Made by OpticEarth ofc <3 (Yes I used ai for some of this. IM LAZY, IM SORRY) */
       --status-color: #80848e; 
       --shape-color-01: #b8cbee;
       --shape-color-02: #7691e8;
@@ -191,7 +191,7 @@ a, a *, button, button *, label, label *, [role="button"],
     h1, h2, h3, .ps-font { font-family: 'Press Start 2P', system-ui; }
     .hero {
       position: relative;
-      z-index: 25; /* Ensures current game overlap cards below */
+      z-index: 25; /* game overlap */
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -566,7 +566,7 @@ a, a *, button, button *, label, label *, [role="button"],
         box-shadow: 0 0 50px var(--status-color), 0 0 25px var(--status-color), inset 0 0 30px var(--status-color); 
       }
     }
-    /* Thank you sreenath_9297 for the 3D toggle*/
+    /* Thank you sreenath_9297 for the 3D toggle */
     .switch-wrapper {
       margin-top: 5px;
       margin-bottom: 12px;
@@ -1252,11 +1252,11 @@ a, a *, button, button *, label, label *, [role="button"],
       .svg-game-card { width: calc(50% - 6px); min-width: 140px; }
     }
 
-/* EarthlyTech Popup (Inspo from Uiverse.io thanks aadium) */
+/* EarthlyTech Floppy Disk Popup (Inspo from Uiverse.io, thanks Rodrypaladin) */
 .et-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 10, 14, 0.78);
+  background: rgba(8, 10, 14, 0.82);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -1265,7 +1265,7 @@ a, a *, button, button *, label, label *, [role="button"],
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
-  padding: 20px;
+  padding: 16px;
 }
 
 .et-modal-backdrop.active {
@@ -1273,108 +1273,304 @@ a, a *, button, button *, label, label *, [role="button"],
   visibility: visible;
 }
 
-.et-card {
+.et-floppy {
   position: relative;
-  width: 290px;
+  width: 364px;
+  height: 384px;
   max-width: 100%;
-  background: #131313;
-  border: 2px solid #569E67;
-  border-radius: 40px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 25px rgba(86, 158, 103, 0.3);
+  background: linear-gradient(145deg, #2d2d30 0%, #222225 55%, #19191b 100%);
+  border: 2px solid #0e0e10;
+  border-radius: 10px;
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.11),
+    inset -2px -2px 5px rgba(0, 0, 0, 0.65),
+    0 22px 55px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(57, 255, 20, 0.14);
   transform: translateY(14px) scale(0.94);
-  transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
-.et-modal-backdrop.active .et-card {
+.et-modal-backdrop.active .et-floppy {
   transform: translateY(0) scale(1);
+}
+
+.et-floppy:hover {
+  box-shadow:
+    inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.13),
+    inset -2px -2px 5px rgba(0, 0, 0, 0.65),
+    0 24px 60px rgba(0, 0, 0, 0.9),
+    0 0 32px rgba(57, 255, 20, 0.24);
+}
+
+.et-floppy-arrow {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 11px solid rgba(255, 255, 255, 0.12);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.7));
+  pointer-events: none;
 }
 
 .et-close-btn {
   position: absolute;
-  top: 14px;
-  right: 18px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(86, 158, 103, 0.45);
-  background: rgba(19, 19, 19, 0.85);
-  color: #a0a0a0;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1.5px solid #3a3a3f;
+  background: #161618;
+  color: #a8a8b0;
   font-size: 18px;
   line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 5;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
+  z-index: 10;
   transition: all 0.2s ease;
 }
 
 .et-close-btn:hover {
   color: #39ff14;
   border-color: #39ff14;
-  box-shadow: 0 0 10px rgba(57, 255, 20, 0.35);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.35);
 }
 
-.et-image {
-  background-color: #1f1f1fa3;
-  border-radius: 38px 38px 0 0;
-  width: 100%;
-  height: 126px;
+.et-floppy-top {
+  position: absolute;
+  top: -2px;
+  left: 48px;
+  width: 244px;
+  height: 112px;
+  background: linear-gradient(180deg, #0d0e0f 0%, #151718 100%);
+  border: 2px solid #0a0a0c;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.et-floppy-top,
+.et-floppy-top * {
+  cursor: url('./skyrim-link.png') 0 0, pointer !important;
+}
+
+.et-floppy-window {
+  position: absolute;
+  top: 15px;
+  right: 14px;
+  width: 58px;
+  height: 78px;
+  background: radial-gradient(circle at center, #141c16 0%, #090c0a 100%);
+  border: 1.5px solid rgba(57, 255, 20, 0.32);
+  border-radius: 5px;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid rgba(86, 158, 103, 0.22);
+  z-index: 1;
 }
 
-.et-image svg {
-  width: 68px;
-  height: 68px;
-  fill: #569E67;
-  filter: drop-shadow(0 0 12px rgba(86, 158, 103, 0.45));
-  transition: transform 0.2s ease, fill 0.2s ease;
+.et-floppy-window svg {
+  width: 30px;
+  height: 30px;
+  fill: #39ff14;
+  filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.55));
+  transition: transform 0.25s ease;
 }
 
-.et-card:hover .et-image svg {
-  transform: scale(1.06);
+.et-floppy-top:hover .et-floppy-window svg {
+  transform: scale(1.12);
+}
+
+.et-floppy-metal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 162px;
+  height: 100%;
+  z-index: 3;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(-4px 0 6px rgba(0, 0, 0, 0.55));
+}
+
+.et-floppy-metal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(135deg, #c6cacf 0%, #eef1f4 32%, #b5bbc2 62%, #dfe3e7 100%);
+  border-left: 2px solid #8a8f96;
+  border-bottom: 2px solid #7f848b;
+  border-radius: 0 0 8px 8px;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.7);
+  -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-position: 0 0, 94px 18px;
+  -webkit-mask-size: 100% 100%, 50px 72px;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-position: 0 0, 94px 18px;
+  mask-size: 100% 100%, 50px 72px;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+
+.et-floppy-slot-frame {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 52px;
+  height: 74px;
+  border: 2px solid #6b7077;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.et-floppy-metal::after {
+  content: "HD 1.44MB";
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 800;
+  color: #55595e;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.et-floppy-top:hover .et-floppy-metal {
+  transform: translateX(-76px);
+}
+
+.et-floppy-notch-l,
+.et-floppy-notch-r {
+  position: absolute;
+  bottom: 18px;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  border: 2px solid #0e0e10;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.75);
+}
+
+.et-floppy-notch-l {
+  left: 12px;
+  background: #101012;
+}
+
+.et-floppy-notch-r {
+  right: 12px;
+  background: linear-gradient(145deg, #d8dce0, #a7adb4);
+}
+
+.et-floppy-label {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 284px;
+  height: 242px;
+  background-color: #f3f1e7;
+  border: 2.5px solid #101012;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.et-label-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: linear-gradient(90deg, #162419 0%, #1f3a25 100%);
+  border-bottom: 2.5px solid #121212;
 }
 
 .et-title {
-  text-align: center;
   font-family: 'Press Start 2P', system-ui;
-  font-size: 15px;
-  color: #569E67;
-  text-shadow: 0 0 10px rgba(57, 255, 20, 0.25);
-  margin-top: 16px;
-  padding: 0 16px;
+  font-size: 11px;
+  color: #39ff14;
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.35);
+  letter-spacing: 0.5px;
 }
 
-.et-desc {
-  text-align: center;
-  margin: 12px 16px 0;
-  padding: 9px 11px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(86, 158, 103, 0.25);
-  border-radius: 12px;
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: #d7e6da;
+.et-index-tag {
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #111;
+  background: #ff9d00;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
 }
 
-.et-radio-inputs {
-  position: relative;
-  margin: 16px auto 0;
+.et-label-body {
+  padding: 10px 12px 10px;
   display: flex;
-  gap: 4px;
-  border-radius: 0.6rem;
-  background-color: #182b1c;
-  box-sizing: border-box;
-  box-shadow: 0 0 0 1px rgba(86, 158, 103, 0.2);
-  padding: 0.25rem;
-  width: 256px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 1;
+}
+
+/* Ruled notebook lines locked to 22px line-height */
+.et-desc {
   font-size: 11.5px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #1e1e1e;
+  text-align: left;
+  padding: 0 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 20.5px,
+    rgba(192, 33, 33, 0.3) 20.5px,
+    rgba(192, 33, 33, 0.3) 22px
+  );
+}
+
+/* Media switcher */
+.et-radio-inputs {
+  display: flex;
+  gap: 3px;
+  border-radius: 6px;
+  background-color: #1b1c1e;
+  border: 1.5px solid #111;
+  padding: 3px;
+  width: 100%;
+  font-size: 10.5px;
 }
 
 .et-radio-inputs .et-radio {
@@ -1390,10 +1586,10 @@ a, a *, button, button *, label, label *, [role="button"],
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.45rem;
-  padding: 0.5rem 0;
-  color: #d7e6da;
-  font-weight: 600;
+  border-radius: 4px;
+  padding: 6px 2px;
+  color: #c8ccd0;
+  font-weight: 700;
   transition: all 0.15s ease-in-out;
   user-select: none;
 }
@@ -1403,35 +1599,87 @@ a, a *, button, button *, label, label *, [role="button"],
 }
 
 .et-radio-inputs .et-radio input:checked + .et-name {
-  background-color: #000000;
+  background-color: #090a0b;
   color: #39ff14;
-  box-shadow: 0 0 8px rgba(57, 255, 20, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(57, 255, 20, 0.35);
 }
 
+/* Bottom orange floppy stripe */
 .et-action-btn {
   display: block;
   width: 100%;
-  margin-top: 20px;
-  padding: 15px;
+  padding: 11px 12px;
   text-align: center;
   text-decoration: none;
-  border: none;
-  border-top: 2px solid #569E67;
-  background-color: #131313;
-  color: #569E67;
-  font-weight: 800;
-  font-size: 14.5px;
-  letter-spacing: 0.5px;
-  border-radius: 0 0 38px 38px;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  background-color: #ff9d00;
+  border-top: 2px solid #121212;
+  color: #111111;
+  font-family: 'Press Start 2P', system-ui;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .et-action-btn:hover {
-  background-color: #569E67;
-  border-top-color: transparent;
-  color: #111111;
+  background-color: #39ff14;
+  color: #0a0a0a;
 }
-  </style>
+
+@media (max-width: 420px) {
+  .et-floppy {
+    width: 316px;
+    height: 374px;
+  }
+  .et-floppy-top {
+    left: 38px;
+    width: 214px;
+    height: 104px;
+  }
+  .et-floppy-window {
+    top: 13px;
+    right: 12px;
+    width: 54px;
+    height: 74px;
+  }
+  .et-floppy-metal {
+    width: 140px;
+  }
+  .et-floppy-metal::before {
+    -webkit-mask-position: 0 0, 78px 16px;
+    -webkit-mask-size: 100% 100%, 46px 68px;
+    mask-position: 0 0, 78px 16px;
+    mask-size: 100% 100%, 46px 68px;
+  }
+  .et-floppy-slot-frame {
+    top: 15px;
+    right: 15px;
+    width: 48px;
+    height: 70px;
+  }
+  .et-floppy-metal::after {
+    font-size: 8px;
+    left: 9px;
+    bottom: 8px;
+  }
+  .et-floppy-top:hover .et-floppy-metal {
+    transform: translateX(-68px);
+  }
+  .et-floppy-label {
+    width: 254px;
+    height: 242px;
+  }
+  .et-floppy-notch-l {
+    left: 8px;
+    width: 13px;
+    height: 13px;
+  }
+  .et-floppy-notch-r {
+    right: 8px;
+    width: 13px;
+    height: 13px;
+  }
+}
+</style>
 </head>
 <body>
   <div class="parallax-bg" id="parallax-bg"></div>
@@ -1880,40 +2128,57 @@ a, a *, button, button *, label, label *, [role="button"],
     <symbol id="shape-08" viewBox="0 0 300 300"><circle r="4" cy="149.51" cx="150.1" fill="var(--shape-color-01)"></circle></symbol>
     <symbol id="shape-09" viewBox="0 0 300 300"><circle r="8" cy="149.51" cx="150.1" stroke="var(--shape-color-01)"></circle></symbol>
   </svg>
-<!-- EarthlyTech Media Popup -->
+<!-- EarthlyTech floppy disk popup -->
 <div class="et-modal-backdrop" id="et-modal" aria-hidden="true">
-  <div class="et-card" role="dialog" aria-modal="true" aria-labelledby="et-card-title">
+  <div class="et-floppy" role="dialog" aria-modal="true" aria-labelledby="et-card-title">
+    <div class="et-floppy-arrow" aria-hidden="true"></div>
     <button type="button" class="et-close-btn" id="et-close-btn" aria-label="Close EarthlyTech popup">&times;</button>
 
-    <div class="et-image" id="et-media-icon"></div>
-
-    <div class="et-title" id="et-card-title">EarthlyTech</div>
-    <div class="et-desc">
-  My personal dev &amp; tech-tinkering community built around me and all my favorite things! Feel free to drop by and say hi!
-</div>
-
-    <div class="et-radio-inputs">
-      <label class="et-radio">
-        <input type="radio" name="et-media" value="discord" checked>
-        <span class="et-name">Discord</span>
-      </label>
-      <label class="et-radio">
-        <input type="radio" name="et-media" value="reddit">
-        <span class="et-name">Reddit</span>
-      </label>
-      <label class="et-radio">
-        <input type="radio" name="et-media" value="instagram">
-        <span class="et-name">Insta</span>
-      </label>
-      <label class="et-radio">
-        <input type="radio" name="et-media" value="tiktok">
-        <span class="et-name">TikTok</span>
-      </label>
+<div class="et-floppy-top">
+      <div class="et-floppy-window" id="et-media-icon"></div>
+      <div class="et-floppy-metal">
+        <div class="et-floppy-slot-frame" aria-hidden="true"></div>
+      </div>
     </div>
 
-    <a href="#" target="_blank" rel="noopener noreferrer" class="et-action-btn" id="et-action-btn">
-      Join Discord
-    </a>
+    <div class="et-floppy-notch-l" aria-hidden="true"></div>
+    <div class="et-floppy-notch-r" aria-hidden="true"></div>
+
+    <div class="et-floppy-label">
+      <div class="et-label-header">
+        <span class="et-title" id="et-card-title">EarthlyTech</span>
+        <span class="et-index-tag">INDEX</span>
+      </div>
+
+      <div class="et-label-body">
+        <div class="et-desc">
+          My personal dev &amp; tech-tinkering community built around me and all my favorite things! Feel free to drop by and say hi!
+        </div>
+
+        <div class="et-radio-inputs">
+          <label class="et-radio">
+            <input type="radio" name="et-media" value="discord" checked>
+            <span class="et-name">Discord</span>
+          </label>
+          <label class="et-radio">
+            <input type="radio" name="et-media" value="reddit">
+            <span class="et-name">Reddit</span>
+          </label>
+          <label class="et-radio">
+            <input type="radio" name="et-media" value="instagram">
+            <span class="et-name">Insta</span>
+          </label>
+          <label class="et-radio">
+            <input type="radio" name="et-media" value="tiktok">
+            <span class="et-name">TikTok</span>
+          </label>
+        </div>
+      </div>
+
+      <a href="https://discord.gg/6zWhgNsnMX" target="_blank" rel="noopener noreferrer" class="et-action-btn" id="et-action-btn">
+        Join Discord
+      </a>
+    </div>
   </div>
 </div>
   <script>
